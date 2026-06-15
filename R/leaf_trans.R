@@ -14,7 +14,7 @@ leaf_xgb<-function(model,datax,datay){
   y=as.data.frame(datay)
   y_train_boost <-  2 * y$time * (y$status - .5)
   XDtrain <- xgboost::xgb.DMatrix(x_train, label = y_train_boost)
-  dt<-predict(model,XDtrain,predleaf=TRUE)
+  dt<-predict(model,XDtrain,type = "leaf")
   ntree<-length(dt[1,])
   ndata<-length(x_train[,1])
   nl<-max(dt)
@@ -58,7 +58,7 @@ leaf_xgb<-function(model,datax,datay){
 leaf_tf<-function(model,datax){
   x_train=data.matrix(datax)
 
-  dt<-predict(model,x_train,predleaf=TRUE)
+  dt<-predict(model,x_train,type = "leaf")
   ntree<-length(dt[1,])
   ndata<-length(x_train[,1])
   nl<-max(dt)

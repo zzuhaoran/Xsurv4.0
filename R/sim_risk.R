@@ -22,8 +22,8 @@ surv_risk_aut<-function(model,train_data,test_data){
 
 
 
-  pred_train<-as.data.frame(-predict(model,train_data))
-  pred_test<-as.data.frame(-predict(model,test_data))
+  pred_train<-as.data.frame(-predict(model, train_data, type = "raw"))
+  pred_test<-as.data.frame(-predict(model, test_data, type = "raw"))
 
   cl1=stats::kmeans(pred_train,3)
 
@@ -205,8 +205,8 @@ surv_risk_aut_rf<-function(model,train_data,test_data){
 surv_risk_m<-function(model,train_data,test_data,upper,lower){
   train_data<-data.matrix(train_data)
   test_data<-data.matrix(test_data)
-  pred_train<-as.data.frame(-predict(model,train_data))
-  pred_test<-as.data.frame(-predict(model,test_data))
+  pred_train<-as.data.frame(-predict(model, train_data, type = "raw"))
+  pred_test<-as.data.frame(-predict(model, test_data, type = "raw"))
 
   ris_tran_tr <- function(x,a,b) {
     k<-length(x)

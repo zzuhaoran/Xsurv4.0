@@ -97,7 +97,7 @@ Xsurv.cv<-function(datax,datay,top_n=NULL,option=c('defaut','xgb','lgb','gbm','r
 
           y_lgcox_pred <- matrix(0, n_test, nfolds)
           for (i in 1:nfolds) {
-            y_lgcox_pred[, i] <- -predict(model$boosters[[i]]$booster, x_test)
+            y_lgcox_pred[, i] <- -predict(model$boosters[[i]]$booster, x_test, type = "raw")
 
           }
           lgbcx<-rep(0,nfolds)
@@ -181,7 +181,7 @@ Xsurv.cv<-function(datax,datay,top_n=NULL,option=c('defaut','xgb','lgb','gbm','r
 
         y_lgcox_pred <- matrix(0, n_test, nfolds)
         for (i in 1:nfolds) {
-          y_lgcox_pred[, i] <- -predict(model$boosters[[i]]$booster, x_test)
+          y_lgcox_pred[, i] <- -predict(model$boosters[[i]]$booster, x_test, type = "raw")
 
         }
         lgbcx<-rep(0,nfolds)

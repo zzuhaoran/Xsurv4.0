@@ -1,7 +1,7 @@
 Package: Xsurv
 Type: Package
 Title: A package used to model survival data from advanced machine learning algorithms
-Version: 0.1.0
+Version: 0.1.2
 Author: Kaiqiao Li, Sijie Yao
 Maintainer: The package maintainer <Sijie.Yaof@moffitt.org>
 Description: model survival data with XGBoost and LightGBM.

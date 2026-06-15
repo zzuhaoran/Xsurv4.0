@@ -11,7 +11,7 @@
 #'
 
 Cox_lgb_obj <- function(preds, dtrain) {
-  y_true <- lightgbm::getinfo(dtrain, "label") #labels<-dtrain$label
+  y_true <- lightgbm::get_field(dtrain, "label") #labels<-dtrain$label
   #print(labels)
   censor <- as.numeric(y_true > 0)
   ord <- order(y_true)
@@ -112,7 +112,7 @@ cidx_xgb_obj <- function(preds, dtrain) {
 #'
 cidx_lgb_obj <- function(preds, dtrain) {
   alpha <- 2
-  y_true <- lightgbm::getinfo(dtrain, 'label')
+  y_true <- lightgbm::get_field(dtrain, 'label')
   censor <- as.numeric(y_true > 0)
 
   ord <- order(y_true)
@@ -192,7 +192,7 @@ Cox_xgb_deviance_func <- function(preds, dtrain) {
 #' @return deviance value
 #'
 Cox_lgb_deviance_func <- function(preds, dtrain) {
-  y_true <- lightgbm::getinfo(dtrain, "label") #labels<-dtrain$label
+  y_true <- lightgbm::get_field(dtrain, "label") #labels<-dtrain$label
   censor <- as.numeric(y_true > 0) #not working!
   #foo<<-censor
   #compute the first gradient
@@ -244,7 +244,7 @@ cidx_xgb_deviance_func <- function(preds, dtrain) {
 #' @return deviance value
 #'
 cidx_lgb_deviance_func <- function(preds, dtrain) {
-  y_true <- lightgbm::getinfo(dtrain, "label") #labels<-dtrain$label
+  y_true <- lightgbm::get_field(dtrain, "label") #labels<-dtrain$label
   censor <- as.numeric(y_true > 0)
   #foo<<-censor
   #compute the first gradient
@@ -289,7 +289,7 @@ cidx_xgb_func <- function(preds, dtrain) {
 #' @return cindex value
 #'
 cidx_lgb_func <- function(preds, dtrain) {
-  y_true <- lightgbm::getinfo(dtrain, "label")
+  y_true <- lightgbm::get_field(dtrain, "label")
   censor <- as.numeric(y_true > 0)
   surv_t <- survival::Surv(abs(y_true), censor)
   return(list(name = 'cidx', value = concordance(surv_t ~ preds)$con, higher_better = T))
@@ -343,7 +343,7 @@ aft_weibull_obj_xgb <- function(preds, dtrain) {
 }
 ### LGB AFT log-normal objective
 aft_lognormal_obj <- function(preds, dtrain) {
-  y_true <- lightgbm::getinfo(dtrain, "label")
+  y_true <- lightgbm::get_field(dtrain, "label")
   yy <- (log(abs(y_true)) - preds)
   indicator <- y_true > 0
   censor <- yy[!indicator]
@@ -358,7 +358,7 @@ aft_lognormal_obj <- function(preds, dtrain) {
 
 ### LGB AFT Exponential objective
 aft_exponential_obj <- function(preds, dtrain) {
-  y_true <- lightgbm::getinfo(dtrain, "label")
+  y_true <- lightgbm::get_field(dtrain, "label")
   ey <- exp((log(abs(y_true)) - preds))
   indicator <- y_true > 0
   event <- ey[indicator]
@@ -373,7 +373,7 @@ aft_exponential_obj <- function(preds, dtrain) {
 
 ### LGB AFT Weibull objective
 aft_weibull_obj <- function(preds, dtrain) {
-  y_true <- lightgbm::getinfo(dtrain, "label")
+  y_true <- lightgbm::get_field(dtrain, "label")
   ey <- exp((log(abs(y_true)) - preds))
   indicator <- y_true > 0
   grad <- -ey

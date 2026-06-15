@@ -85,7 +85,7 @@ Xsurv<-function(datax,datay,top_n=NULL,option=c('defaut','xgb','lgb','gbm','rf')
     x_train=data.matrix(x_train)
     y_lgcox_pred <- matrix(0, tt, nfolds)
     for (i in 1:nfolds) {
-      y_lgcox_pred[, i] <- -predict(model$boosters[[i]]$booster, x_train)
+      y_lgcox_pred[, i] <- -predict(model$boosters[[i]]$booster, x_train, type = "raw")
 
     }
     lgbcx<-rep(0,nfolds)
